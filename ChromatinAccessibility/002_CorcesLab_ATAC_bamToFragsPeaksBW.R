@@ -1,13 +1,12 @@
 ################################################################################################################
-#10/24/18
 #Last Updated 2/4/21
-#Ryan Corces & Jeff Granja
+#Authors: Ryan Corces & Jeff Granja
 #CorcesLab_ATAC_bamToFragsPeaksBW.R
 #
-#This program is meant to to in a bam file and convert it to a fragment file, call peaks, and create a normalized bigwig. 
+#This script takes a bam file input and converts it to a fragment file, calls peaks, and creates a normalized bigwig. 
 #
 #NOTES:
-#usage: Rscript $GITHUB/SharedScripts/Rscripts/ATAC_Bulk/CorcesLab_ATAC_bamToFragsPeaksBW.R --bamfile /path/to/BamFile.bam --outdir /path/to/output/directory/ --callPeaks --normBW binSize --normfile /path/to/normalization/file.bed --singleEnd
+#usage: Rscript /path/to/CorcesLab_ATAC_bamToFragsPeaksBW.R --bamfile /path/to/BamFile.bam --outdir /path/to/output/directory/ --callPeaks --normBW binSize --normfile /path/to/normalization/file.bed --singleEnd
 #
 #requirements: optparse, ArchR
 #
@@ -29,6 +28,9 @@ library(BSgenome.Hsapiens.UCSC.hg38)
 #Functions
 
 fileExtension <- function (x) {
+  """
+  Returns file extension
+  """
     pos <- regexpr("\\.([[:alnum:]]+)$", x)
     ifelse(pos > -1L, substring(x, pos + 1L), "")
 }
@@ -307,7 +309,7 @@ option_list <- list(
   make_option(c("--callPeaks"), action="store_true", type="logical", default=FALSE),
   make_option(c("--singleEnd"), action="store_true", type="logical", default=FALSE),
   make_option(c("--normBW"), action="store", type="integer", default=0),
-  make_option(c("--normfile"), action="store", type="character", default="/wynton/group/corces/shared/genomes/hg38/hg38_TSS_plusMinus250bp.txt")
+  make_option(c("--normfile"), action="store", type="character", default="/path/to/hg38/hg38_TSS_plusMinus250bp.txt")
 
 )
 

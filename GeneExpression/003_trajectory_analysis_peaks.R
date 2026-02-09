@@ -567,9 +567,9 @@ run_peak_analysis_all_celltypes <- function(peak_matrices,
   return(all_results)
 }
 
-peak_se <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/ChromatinAccessibility/PeakSE/ID/Astrocyte_ID_se.rds")  # SummarizedExperiment with peak data
-peak_gene_map <- read.csv("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/PeakSets/Mapped_ABC/Astrocyte_peak_to_target_mapping.csv")  # Mapping file
-validated_genes <- read.csv("trajectory_validation_20250313_194114/validated_patterns_Astrocyte.csv")$gene  # List of validated genes
+peak_se <- readRDS("/path/to/Astrocyte_ID_se.rds")  # SummarizedExperiment with peak data
+peak_gene_map <- read.csv("/path/to/Astrocyte_peak_to_target_mapping.csv")  # Mapping file
+validated_genes <- read.csv("/path/to/validated_patterns_Astrocyte.csv")$gene  # List of validated genes
 
 # Run the analysis for one cell type
 results_astrocyte <- analyze_peaks_for_trajectory_genes(
@@ -581,9 +581,9 @@ results_astrocyte <- analyze_peaks_for_trajectory_genes(
   fdr_threshold = 0.05
 )
 
-peak_se <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/ChromatinAccessibility/PeakSE/ID/Oligo_ID_se.rds")  # SummarizedExperiment with peak data
-peak_gene_map <- read.csv("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/PeakSets/Mapped_ABC/Oligo_peak_to_target_mapping.csv")  # Mapping file
-validated_genes <- read.csv("trajectory_validation_20250313_194114/validated_patterns_Oligo.csv")$gene  # List of validated genes
+peak_se <- readRDS("/path/to/Oligo_ID_se.rds")  # SummarizedExperiment with peak data
+peak_gene_map <- read.csv("/path/to/Oligo_peak_to_target_mapping.csv")  # Mapping file
+validated_genes <- read.csv("/path/to/validated_patterns_Oligo.csv")$gene  # List of validated genes
 
 # Run the analysis for one cell type
 results_oligo <- analyze_peaks_for_trajectory_genes(
@@ -595,9 +595,9 @@ results_oligo <- analyze_peaks_for_trajectory_genes(
   fdr_threshold = 0.05
 )
 
-peak_se <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/ChromatinAccessibility/PeakSE/ID/Dopaminergic_ID_se.rds")  # SummarizedExperiment with peak data
-peak_gene_map <- read.csv("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/PeakSets/Mapped_ABC/Dopaminergic_peak_to_target_mapping.csv")  # Mapping file
-validated_genes <- read.csv("trajectory_validation_20250418_132055/validated_patterns_Dopaminergic.csv")$gene  # List of validated genes
+peak_se <- readRDS("/path/to/Dopaminergic_ID_se.rds")  # SummarizedExperiment with peak data
+peak_gene_map <- read.csv("/path/to/Dopaminergic_peak_to_target_mapping.csv")  # Mapping file
+validated_genes <- read.csv("/path/to/validated_patterns_Dopaminergic.csv")$gene  # List of validated genes
 
 # Run the analysis for one cell type
 results_dopa<- analyze_peaks_for_trajectory_genes(

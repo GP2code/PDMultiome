@@ -8,7 +8,7 @@ suppressPackageStartupMessages({
   library(tidyr)
 })
 
-de_results_with_covariates <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/Pseudobulks_DE/pc_de_results/de_results_with_covariates.rds")
+de_results_with_covariates <- readRDS("/path/to/de_results_with_covariates.rds")
 resp <- de_results_with_covariates[de_results_with_covariates$p_val_adj < 0.05,]
 
 
@@ -89,8 +89,8 @@ enrichr_results %>%
 
 
 ## Pathway Enrichment
-trajectory_patterns <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/Pseudobulks_DE/trajectory_patterns.rds")
-trajectory_de_results <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/Pseudobulks_DE/trajectory_de_results.rds")
+trajectory_patterns <- readRDS("/path/to/trajectory_patterns.rds")
+trajectory_de_results <- readRDS("/path/to/trajectory_de_results.rds")
 merged_df <- inner_join(
 trajectory_de_results,
 trajectory_patterns,
@@ -165,6 +165,8 @@ enrichr_results <- grouped %>%
 
 
 write.csv(enrichr_results, "Pathway_Enrichment_By_CellType_Pattern_Direction.csv", row.names = FALSE)
+
+# save results with p < 0.05
 er <- enrichr_results[enrichr_results$P.value < 0.05,]
 write.csv(er, "SupTable5_Pathway_Enrichment_By_CellType_Pattern_Direction.csv", row.names = FALSE)
 

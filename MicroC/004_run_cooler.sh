@@ -19,12 +19,13 @@ module load bwa
 module load htslib
 
 TH=64
-#UPDATE THIS
+
+#Set paths
 REF_GENOME=$GENOMES/hg38/bwa_index/default/hg38.fa
-OUT_DIR=/gladstone/corces/lab/users/smenon/240725_MicroC/QC_Outs_Merged
+OUT_DIR=/path/to/QC_Outs_Merged
 HG38_GENOME=$GENOMES/hg38/bwa_index/default/hg38.fa
-FASTQ_DIR=/gladstone/corces/lab/users/smenon/240725_MicroC/Fastqs_CombinedLanes/Merged_TechReps
-MICROC_CODE_DIR=/gladstone/corces/lab/users/smenon/MicroC/
+FASTQ_DIR=/path/to/Merged_TechReps
+MICROC_CODE_DIR=/path/to/MicroC/
 
 #Set the names of the libraries that we are going to do QC and alignment on
 
@@ -43,6 +44,6 @@ else
    FILE=${SAMPLE}_mapped.pairs.gz
 fi
 
-/gladstone/corces/lab/users/smenon/Public_Software/pairix/bin/pairix $FILE
+/path/to/pairix $FILE
 cooler cload pairix -p $TH $GENOMES/hg38/fasta/default/hg38.chrom.sizes:1000 $FILE ${SAMPLE}_matrix_1kb.cool
 cooler zoomify --balance -p $TH ${SAMPLE}_matrix_1kb.cool

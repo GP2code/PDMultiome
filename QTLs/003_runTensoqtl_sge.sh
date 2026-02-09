@@ -1,6 +1,3 @@
-# Script to run TensorQTL on SGE server across cell types
-# Updated Jan 2026
-
 #!/bin/bash
 #$ -S /bin/bash
 #$ -N tensorQTL_job
@@ -62,7 +59,7 @@ else
     
     # Run the TensorQTL command
     python -m tensorqtl \
-        /gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/WGS/Genotype/Ancestry_PCs/BANNER.PASS.ID \
+        Ancestry_PCs/BANNER.PASS.ID \
         ${CELLTYPE}.bed.gz \
         $RESULTS_FILE \
         --covariates ${COV_NUM}_${CELLTYPE}_cov.tsv \

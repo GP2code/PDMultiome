@@ -1,6 +1,3 @@
-# Script for marker gene heatmap for Figure 1
-# Updated Jan 2026
-
 library(tidyverse)
 library(pheatmap)
 library(scales)
@@ -254,9 +251,9 @@ celltype_order <- c("Astrocyte", "Bergmann-Glia", "Oligo", "OPC", "Microglia",
                     "Purkinje", "Golgi", "Granule", "MLI")
 
 # Load data
-#seu <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/RNA_objects/gex_anno_celltype.rds")
-#pseudo <- AggregateExpression(seu, group.by = c("ID", "CellType_Annotation"), return.seurat = T)
-#pseudo <- NormalizeData(pseudo, normalization.method = 'RC', scale.factor = 1e6)
+seu <- readRDS("gex_anno_celltype.rds")
+pseudo <- AggregateExpression(seu, group.by = c("ID", "CellType_Annotation"), return.seurat = T)
+pseudo <- NormalizeData(pseudo, normalization.method = 'RC', scale.factor = 1e6)
 data <- pseudo@assays$RNA$data
 avg_exp <- calculate_celltype_averages(data)
 
@@ -272,10 +269,10 @@ p1
 dev.off()
 
 
-proj1 <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Curated_Final/Regions/ATAC_Demuxlet_Doublet_SCDS/Save-ArchR-Project.rds")
+proj1 <- readRDS("Save-ArchR-Project.rds")
 peaks <- getPeakSet(proj1)
 og_names <- unique(names(peaks))
-bgdpeaks <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Curated_Final/ArchROutput/Background-Peaks.rds")
+bgdpeaks <- readRDS("Background-Peaks.rds")
 
 all_enrichment <- data.frame()
 for(i in og_names){

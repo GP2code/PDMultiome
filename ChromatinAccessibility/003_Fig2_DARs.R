@@ -1,10 +1,10 @@
-# Script used to calculate differentially accessible peaks, only tests peaks that map to DEGs
-# Updated Jan 2026
+# This script calculates differentially accessible peaks, testing only peaks that map to DEGs
+# Updated Feb 2026
 
 library(SummarizedExperiment)
 library(dplyr)
 
-setwd("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Figure2/DARs")
+setwd("Figure2/DARs")
 
 
 pairwiseTest_helper <- function(se, method = "DESeq2", design = ~Group, fitType = "parametric", threads = NULL, BPPARAM = NULL, housekeeping = NULL) {
@@ -125,8 +125,8 @@ pairwiseTest <- function(se, compareCol = "Group", topGroup, bottomGroup, method
   }
   
   # Padj cleanup
-  out$padj[is.na(out$padj)] <- 1
-  out$padj[out$padj == 0] <- min(out$padj[out$padj > 0])
+  out$padj[is.na(out$padj)] <- 1 # no NAs (set to 1)
+  out$padj[out$padj == 0] <- min(out$padj[out$padj > 0]) # no zeroes (replace with smallest positive value)
   
   seDiff <- SummarizedExperiment(assays = SimpleList(differential = as.matrix(out)),
                                  rowRanges = rowRanges(se))
@@ -137,13 +137,15 @@ pairwiseTest <- function(se, compareCol = "Group", topGroup, bottomGroup, method
 }
 
 
-peak_se_dir <- "/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/PeakSets/PeakSE/"
-peak_gr_dir <- "/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/PeakSets/GRanges/"
+peak_se_dir <- "PeakSets/PeakSE/"
+peak_gr_dir <- "PeakSets/GRanges/"
+# get unique celltypes
 celltypes <- unique(proj$CellType_Annotation)
 
 se_diff_list <- list()
+
 for(cell in celltypes){
-  metadata <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/Pseudobulks_DE/region_permutations/metadata.rds")
+  metadata <- readRDS("/path/to/2304_PDMultiome_Final/Final_Objects/GeneExpression/Pseudobulks_DE/region_permutations/metadata.rds")
   se <- readRDS(paste0(peak_se_dir, cell, "_ID.rds"))
   cellt <- gsub("-", ".", cell)
   peak_gr <- readRDS(paste0(peak_gr_dir, cellt, "-reproduciblePeaks.gr.rds"))
@@ -250,16 +252,16 @@ library(dplyr)
 library(readr)
 library(ggplot2)
 
-mapping_dir <- "/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/PeakSets/Mapped_ABC/"
-peak_se_dir <- "/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/PeakSets/PeakSE/"
-peak_gr_dir <- "/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/PeakSets/GRanges/"
+mapping_dir <- "PeakSets/Mapped_ABC/"
+peak_se_dir <- "PeakSets/PeakSE/"
+peak_gr_dir <- "PeakSets/GRanges/"
 
 se_diff_list <- list()
 
 for (cell in celltypes) {
   cat("\n===== Processing:", cell, "=====\n")
   
-  metadata <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/Pseudobulks_DE/region_permutations/metadata.rds")
+  metadata <- readRDS("metadata.rds")
   se <- readRDS(paste0(peak_se_dir, cell, "_ID.rds"))
   cellt <- gsub("-", ".", cell)
   peak_gr <- readRDS(paste0(peak_gr_dir, cellt, "-reproduciblePeaks.gr.rds"))
@@ -360,13 +362,15 @@ for (cell in celltypes) {
   })
 }
 
-
+#  Iterate over summarized experiment results
 for(cell in names(se_diff_list)){
   se_diff <- se_diff_list[[cell]]
   res <- as.data.frame(assay(se_diff))
+  # compute adjusted p-values
   res$padj <- p.adjust(res$pval, method = 'fdr')
   print(cell)
   print(dim(res))
+  # print features significant at 10% FDR
   print(res[res$padj < 0.1,])
 }
 

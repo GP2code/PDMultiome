@@ -104,7 +104,7 @@ region_colors <- c(
   "All Regions Combined"= "#BEBEBE"
 )
 
-colors <- read.table("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/ColorPalette_RefCellTypes.txt", sep = "\t", header = F)
+colors <- read.table("/path/to/ColorPalette_RefCellTypes.txt", sep = "\t", header = F)
 cell_colors <- colors$V2
 cell_colors <- paste0("#", cell_colors)
 names(cell_colors) <- colors$V1

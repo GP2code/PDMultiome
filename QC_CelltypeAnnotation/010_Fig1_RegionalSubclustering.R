@@ -1,6 +1,3 @@
-# Script for regional subclustering across cell types
-# Updated Jan 2026
-
 library(ggrastr)
 library(BuenColors)
 library(ArchR)
@@ -20,17 +17,17 @@ options(future.globals.maxSize = 5e9)
 #gex_atac_metadata <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Metadata/gex_atac_metadata.rds")
 #BANNER_PD_CohortMetadata <- fread("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Metadata/BANNER_PD_CohortMetadata.csv")
 
-setwd("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/")
+setwd("Figure_Plotting/")
 source("plotting_helper_corces.R")
-source("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Colors_Mapping.R")
+source("Colors_Mapping.R")
 
-setwd("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Figure1/Regional_SubClustering/")
+setwd("Figure1/Regional_SubClustering/")
 
 names(region_colors) <- mapLabels(names(region_colors), region_abbrev)
 
 cells <- c("OPC", "Capillary", "Microglia", "Astrocyte")
 for(cell in cells){
-  seu <- readRDS(paste0("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/CellTypes/", cell, "_Harmony_GEX.rds"))
+  seu <- readRDS(paste0("2304_PDMultiome_Final/Final_Objects/GeneExpression/CellTypes/", cell, "_Harmony_GEX.rds"))
   umap_seu <- as.data.frame(seu@reductions$harmony_umap@cell.embeddings)
   
   colnames(umap_seu) <- c("UMAP1", "UMAP2")
@@ -197,104 +194,12 @@ for(cell in cells){
   )
   p1
   dev.off()
-  
-  #proj <- readRDS(paste0("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/hdWGCNA/hdWGCNA_objects/Pseudobulks/",cell,"pseudobulk_hdWGCNA_object.rds"))
-  #proj <- AddMetaData(proj, seu@meta.data)
-  #MEs <- GetMEs(proj, harmonized=TRUE)
-  #modules <- GetModules(proj)
-  #mods <- levels(modules$module); mods <- mods[mods != 'grey']
-  # add hMEs to Seurat meta-data:
-  #proj@meta.data <- cbind(proj@meta.data, MEs)
-  #proj <- ResetModuleNames(
-  #  proj,
-  #  new_name = paste0(cell,"-M")
-  #)
-  #MEs <- GetMEs(proj, harmonized=TRUE)
-  #modules <- GetModules(proj)
-  #mods <- levels(modules$module); mods <- mods[mods != 'grey']
-  # add hMEs to Seurat meta-data:
-  #proj@meta.data <- cbind(proj@meta.data, MEs)
-  
-  #p <- DotPlot(proj, features=mods, group.by = 'Clusters')
-  # flip the x/y axes, rotate the axis labels, and change color scheme:
-  #p <- p +
-  #  RotatedAxis() +
-  #  scale_color_gradient2(high='red', mid='grey95', low='blue')
-  # plot output
-  #p
-  #p +theme(axis.text.x = element_text(angle = 90))
-  
-  #p1 <- scCustomize::Clustered_DotPlot(proj, group.by = "Clusters", features = mods, colors_use_idents = cols, x_lab_rotate = 0, plot_km_elbow = F)
-  #pdf(file = paste0(cell,"_Modules_DotPlot.pdf"))
-  #p1
-  #dev.off()
-  
-  #saveRDS(p1, file = paste0(cell,"_Modules_DotPlot.rds"))
-  
-  #dbs <- c('GO_Biological_Process_2023')
-  # perform enrichment tests
-  #proj <- RunEnrichr(
-  #  proj,
-  #  dbs=dbs,
-  #  max_genes = 100 # use max_genes = Inf to choose all genes
-  #)
-  # retrieve the output table
-  # enrich_df <- GetEnrichrTable(proj)
-  # # look at the results
-  # head(enrich_df)
-  # 
-  # enrich_df_sig <- enrich_df[enrich_df$Adjusted.P.value <= 0.05,]
-  # eb <- enrich_df_sig[enrich_df_sig$db == "GO_Biological_Process_2023",]
-  # 
-  # processed_data <- eb %>%
-  #   group_by(module) %>%
-  #   arrange(dplyr::desc(Combined.Score)) %>%
-  #   slice_head(n = 1) %>%
-  #   ungroup() %>%
-  #   # Create a factor for Term that preserves the order we want
-  #   mutate(
-  #     module = factor(module, levels = unique(module)),
-  #     Term = factor(Term, levels = Term[order(module, dplyr::desc(Combined.Score))])
-  #   )
-  # 
-  # # Create the dotplot with modules on x-axis
-  # p2 <- ggplot(processed_data, 
-  #              aes(x = module, 
-  #                  y = Term,
-  #                  size = Combined.Score,
-  #                  fill = Odds.Ratio)) +
-  #   geom_point(shape = 21, color = "black") +
-  #   scale_size_continuous(range = c(4, 12), name = "Combined Score") +
-  #   scale_fill_gradient(low = "navy", high = "yellow", name = "Odds Ratio") +
-  #   labs(x = "Module",
-  #        y = "GO Term",
-  #        title = "GO Term Enrichment Analysis") +
-  #   theme_minimal() +
-  #   theme(
-  #     axis.text.y = element_text(size = 10),
-  #     axis.text.x = element_text(angle = 45, hjust = 1),
-  #     plot.margin = margin(1, 1, 1, 1, "cm"),
-  #     legend.position = "right",
-  #     panel.grid.major = element_line(color = "gray90"),
-  #     panel.grid.minor = element_line(color = "gray95")
-  #   ) +
-  #   # Ensure all labels are visible
-  #   scale_y_discrete(labels = function(x) stringr::str_wrap(x, width = 30))
-  # 
-  # 
-  # ggsave(paste0(cell, "_Modules_enrichment_dotplot_noformatting.pdf"), p2, width = 12, height = 12)
-  # 
-  # p2 <- p2 + themeCorcesPubs()
-  # # Save the plot
-  # ggsave(paste0(cell,"_Modules_enrichment_dotplot.pdf"),p2, width = 12, height = 12)
-  
-  #saveRDS(seu, paste0("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/CellTypes/", cell, "_Harmony_GEX.rds"))
-}
 
 
+# Oligodendrocyte specific clustering analysis, handeled separately because of number of cells (>1mil) 
 
 cell <- "Oligo"
-seu <- readRDS(paste0("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/CellTypes/", cell, "_Harmony_GEX.rds"))
+seu <- readRDS(paste0("2304_PDMultiome_Final/Final_Objects/GeneExpression/CellTypes/", cell, "_Harmony_GEX.rds"))
 DefaultAssay(seu) <- "sketch"
 seu <- FindNeighbors(seu, reduction = "harmony", dims = 1:30)
 seu <- FindClusters(seu, resolution = 0.2, cluster.name = "harmony_clusters_0.2")
@@ -372,7 +277,7 @@ p1 <- DoHeatmap(seu, assay = 'sketch', features = top2$gene, group.colors = cols
 p1
 dev.off()
 
-proj <- readRDS(paste0("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/hdWGCNA/hdWGCNA_objects/Pseudobulks/",cell,"pseudobulk_hdWGCNA_object.rds"))
+proj <- readRDS(paste0("2304_PDMultiome_Final/hdWGCNA/hdWGCNA_objects/Pseudobulks/",cell,"pseudobulk_hdWGCNA_object.rds"))
 DefaultAssay(seu) <- "RNA"
 proj <- AddMetaData(proj, seu@meta.data)
 MEs <- GetMEs(proj, harmonized=TRUE)
@@ -461,10 +366,10 @@ p2 <- p2 + themeCorcesPubs()
 # Save the plot
 ggsave(paste0(cell,"_Modules_enrichment_dotplot.pdf"),p2, width = 12, height = 12)
 
-saveRDS(seu, paste0("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/CellTypes/", cell, "_Harmony_GEX.rds"))
+saveRDS(seu, paste0("2304_PDMultiome_Final/Final_Objects/GeneExpression/CellTypes/", cell, "_Harmony_GEX.rds"))
 
 for(cell in cells){
-  cell_atac <- readRDS(paste0("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/CellType_Projects/",cell,"/Save-ArchR-Project.rds"))
+  cell_atac <- readRDS(paste0("2304_PDMultiome_Final/CellType_Projects/",cell,"/Save-ArchR-Project.rds"))
   cell_atac <- addTileMatrix(cell_atac, binarize = F, force = T)
   cell_atac <- addIterativeLSI(
     ArchRProj = cell_atac,
@@ -500,31 +405,7 @@ for(cell in cells){
   cell_atac_gex <- addHarmony(cell_atac_gex, reducedDims = "IterativeLSI_cell", force = T)
   cell_atac_gex <- addUMAP(cell_atac_gex, name = "UMAP_Harmony_ATAC_GEX", reducedDims = "Harmony", force = T)
   
-  # umap_atac_gex <- cell_atac_gex@embeddings$UMAP_Harmony_ATAC_GEX$df 
-  # colnames(umap_atac_gex) <- c("UMAP1", "UMAP2")
-  # umap_atac_gex$clusters <- cell_atac_gex$RNA_clusters
-  # p4 <- ggplot(shuf(umap_atac_gex)) +
-  #   theme_void() +
-  #   theme(legend.title=element_blank()) + 
-  #   geom_point_rast(aes(x = UMAP1,
-  #                       y = UMAP2,
-  #                       color = clusters), shape = 16,
-  #                   size = 0.5) +
-  #   coord_fixed(ratio = 1) +
-  #   scale_color_manual(values = cols) + 
-  #   guides(colour = guide_legend(override.aes = list(alpha = 1, size = 3)))
-  # 
-  # p4 <- p4 + guides(color = guide_legend(override.aes = list(shape = 15, size = 5, alpha = 1))) +
-  #   theme(aspect.ratio = 1) +  # Makes the plot square
-  #   theme(legend.position = "right",  # Moves the legend to the right
-  #         legend.box.margin = margin(0, 0, 0, 10)) + themeCorcesPubs()
-  # 
-  # filename <- paste0(cell,"_ATAC_subclusters.pdf")
-  # pdf(filename)
-  # print(p4)
-  # dev.off()
-  
-  saveArchRProject(cell_atac_gex, outputDirectory = paste0("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/ChromatinAccessibility/CellType_Projects/", cell,"_GEX_ATAC"))
+  saveArchRProject(cell_atac_gex, outputDirectory = paste0("2304_PDMultiome_Final/Final_Objects/ChromatinAccessibility/CellType_Projects/", cell,"_GEX_ATAC"))
 }
 
 
@@ -532,7 +413,7 @@ for(cell in cells){
 ## Redoing cluster heatmaps so that the regions are in the same order
 cells <- c("OPC", "Microglia", "Astrocyte", "Capillary")
 for(cell in cells){
-  seu <- readRDS(paste0("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/CellTypes/", cell, "_Harmony_GEX.rds"))
+  seu <- readRDS(paste0("2304_PDMultiome_Final/Final_Objects/GeneExpression/CellTypes/", cell, "_Harmony_GEX.rds"))
   Idents(seu) <- "Clusters"
   seu.markers <- FindAllMarkers(seu, only.pos = TRUE)
   seu.markers %>%
@@ -557,7 +438,7 @@ for(cell in cells){
 
 cells <- c("OPC", "Microglia", "Astrocyte", "Capillary")
 for(cell in cells) {
-  seu <- readRDS(paste0("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/CellTypes/", cell, "_Harmony_GEX.rds"))
+  seu <- readRDS(paste0("2304_PDMultiome_Final/Final_Objects/GeneExpression/CellTypes/", cell, "_Harmony_GEX.rds"))
   Idents(seu) <- "Clusters"
   
   # Calculate average expression per cluster for these marker genes

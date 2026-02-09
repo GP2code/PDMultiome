@@ -1,20 +1,20 @@
-# 2026_Menon_PD-Multiome
+# Massive-scale single-nucleus multi-omics identifies novel rare noncoding drivers of Parkinson’s disease
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![DOI](https://zenodo.org/badge/DOI/nnnnn/zenodo.nnnnn.svg)](https://doi.org/nnnnn/zenodo.nnnnn)
 
-**Last updated:** Jan 2026
+**Last updated:** Feb 2026
 
 ## Summary
 
-This repository contains code required to reproduce the analyses and figures reported in Menon et. al 2026. 
+This repository contains code required to reproduce the analyses and figures reported in **Massive-scale single-nucleus multi-omics identifies novel rare noncoding drivers of Parkinson’s disease** (Menon et. al, 2026). 
 
 ## Data statement
 
-Some data used in the preparation of this article were obtained from the Global Parkinson’s Genetics Program (GP2; https://gp2.org).
+Some data used in the preparation of this article were obtained from the Global Parkinson’s Genetics Program (GP2; https://gp2.org). In this analysis we used Tier 2 GP2 Release 8 data ([10.5281/zenodo.13755496](https://doi.org/10.5281/zenodo.13755496)).
 
 All GP2 data are hosted in collaboration with the Accelerating Medicines Partnership in Parkinson’s disease, and are available via application on the website (https://amp-pd.org/register-for-amp-pd). For up-to-date information on GP2 data acquisition, access, and policies, visit https://gp2.org/. Tier 1 data can be accessed by completing a form on the Accelerating Medicines Partnership in Parkinson’s Disease (AMP®-PD) website (https://amp-pd.org/register-for-amp-pd). Tier 2 data access requires approval and a Data Use Agreement signed by your institution.
 
-In this analysis we used Tier [2] GP2 Release [8] data ([10.5281/zenodo.13755496](https://doi.org/10.5281/zenodo.13755496)).
+
 
 
 ### Helpful Links

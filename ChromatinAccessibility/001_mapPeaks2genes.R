@@ -1,4 +1,4 @@
-# Script to map peaks to genes 
+# This script maps chromatin accessibility peaks to genes using the GenomicRanges package
 # Updated Jan 2026
 
 library(GenomicRanges)
@@ -14,6 +14,7 @@ map_peaks_to_targets <- function(peaks_granges, abc_df, archr_p2g = NULL, max_di
     stop("peaks_granges must be a GRanges object")
   }
   
+  # check that required metadata columns are included in GRanges object
   required_mcols <- c("distToTSS", "nearestGene", "nearestTSS")
   if(!all(required_mcols %in% names(mcols(peaks_granges)))) {
     stop("peaks_granges must contain metadata columns: ", paste(required_mcols, collapse = ", "))
@@ -226,11 +227,11 @@ map_peaks_to_targets <- function(peaks_granges, abc_df, archr_p2g = NULL, max_di
 
 
 
-setwd("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/PeakSets/Mapped_ABC/")
-celltypes <- list.files("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/PeakSets/GRanges/", pattern = ".rds")
-peak_base <- "/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/PeakSets/GRanges/"
-abc_base <- "/gladstone/corces/lab/users/smenon/Public_Software/ABC-Enhancer-Gene-Prediction/results/"
-p2g1 <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/PeakSets/Mapped_ABC/peak2genes_nd.rds")
+setwd("/path/to/wd")
+celltypes <- list.files("path/to/GRanges/", pattern = ".rds")
+peak_base <- "PeakSets/GRanges/"
+abc_base <- "ABC-Enhancer-Gene-Prediction/results/"
+p2g1 <- readRDS("PeakSets/Mapped_ABC/peak2genes_nd.rds")
 
 for(cell in celltypes){
   celln <- gsub("-reproduciblePeaks.gr.rds", "", cell)

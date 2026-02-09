@@ -16,34 +16,35 @@
 readarray -t SAMPLES < samples_atac.txt
 SAMPLE="${SAMPLES[$SGE_TASK_ID -1]}"
 
-DEMUXLET_OUTDIR=/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/ATAC_Demuxlet_Outs/${SAMPLE}
+DEMUXLET_OUTDIR=/path/to/${SAMPLE}
 mkdir $DEMUXLET_OUTDIR
 
-BAM=/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Sorted_ATAC_Bam/${SAMPLE}_sorted.bam
-REF=/gladstone/corces/lab/users/smenon/humandb/resources_broad_hg38_v0_Homo_sapiens_assembly38.fasta
+# set necessary paths
+BAM=/path/to/${SAMPLE}_sorted.bam
+REF=/path/to/resources_broad_hg38_v0_Homo_sapiens_assembly38.fasta
 BATCH=${SAMPLE:0:4}
 
-VCF=/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Batch_VCFs/VCF_noblacklist_all/${BATCH}_noblacklist.recode.vcf
-BARCODES=/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Cellranger_Outs/${SAMPLE}/outs/filtered_feature_bc_matrix/barcodes.tsv.gz
+VCF=/path/to/${BATCH}_noblacklist.recode.vcf
+BARCODES=/path/to/barcodes.tsv.gz
 
-singularity exec --bind /gladstone/corces/lab/users/smenon/ /gladstone/corces/lab/users/smenon/Demuxafy.sif popscle dsc-pileup --sam $BAM --vcf $VCF --group-list $BARCODES --out $DEMUXLET_OUTDIR/pileup
+singularity exec --bind /path/to/wd/ /path/to/Demuxafy.sif popscle dsc-pileup --sam $BAM --vcf $VCF --group-list $BARCODES --out $DEMUXLET_OUTDIR/pileup
 
 FIELD=GT
-singularity exec --bind /gladstone/corces/lab/users/smenon/ /gladstone/corces/lab/users/smenon/Demuxafy.sif popscle demuxlet --plp $DEMUXLET_OUTDIR/pileup --vcf $VCF --field $FIELD --group-list $BARCODES --geno-error-coeff 1.0 --geno-error-offset 0.05 --r2-info QD --out $DEMUXLET_OUTDIR/demuxlet
+singularity exec --bind /path/to/wd/ /path/to/Demuxafy.sif popscle demuxlet --plp $DEMUXLET_OUTDIR/pileup --vcf $VCF --field $FIELD --group-list $BARCODES --geno-error-coeff 1.0 --geno-error-offset 0.05 --r2-info QD --out $DEMUXLET_OUTDIR/demuxlet
 
-FREEMUXLET_OUTDIR=/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Freemuxlet_Outs/${SAMPLE}
+FREEMUXLET_OUTDIR=/path/to/${SAMPLE}
 # mkdir $FREEMUXLET_OUTDIR
 N=12
-# singularity exec --bind /gladstone/corces/lab/users/smenon/ /gladstone/corces/lab/users/smenon/Demuxafy.sif popscle freemuxlet --plp $DEMUXLET_OUTDIR/pileup --out $FREEMUXLET_OUTDIR/freemuxlet --group-list $BARCODES --nsample $N
+# singularity exec --bind /path/to/wd/ /path/to/Demuxafy.sif popscle freemuxlet --plp $DEMUXLET_OUTDIR/pileup --out $FREEMUXLET_OUTDIR/freemuxlet --group-list $BARCODES --nsample $N
 
-# VCF=/gladstone/corces/lab/users/smenon/PD_WGS/WGS/processed/FINAL_FILES/SNP.recalibrated_99.9_1.vcf.gz
-# singularity exec --bind /gladstone/corces/lab/users/smenon/ Demuxafy.sif Assign_Indiv_by_Geno.R -r $VCF -c $FREEMUXLET_OUTDIR/freemuxlet.clust1.vcf.gz -o $FREEMUXLET_OUTDIR
+# VCF=/path/to/PD_WGS/WGS/processed/FINAL_FILES/SNP.recalibrated_99.9_1.vcf.gz
+# singularity exec --bind /path/to/wd/ Demuxafy.sif Assign_Indiv_by_Geno.R -r $VCF -c $FREEMUXLET_OUTDIR/freemuxlet.clust1.vcf.gz -o $FREEMUXLET_OUTDIR
 
-COUNTS=/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Cellranger_Outs/${SAMPLE}/outs/filtered_feature_bc_matrix.h5
-SCDS_OUTDIR=/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Scds_Outs/${SAMPLE}
+COUNTS=/path/to/2304_PDMultiome_Final/Cellranger_Outs/${SAMPLE}/outs/filtered_feature_bc_matrix.h5
+SCDS_OUTDIR=/path/to/2304_PDMultiome_Final/Scds_Outs/${SAMPLE}
 # mkdir $SCDS_OUTDIR
 
-# singularity exec --bind /gladstone/corces/lab/users/smenon /gladstone/corces/lab/users/smenon/Demuxafy.sif scds.R -o $SCDS_OUTDIR -t $COUNTS
+# singularity exec --bind /gladstone/corces/lab/users/smenon /path/to/Demuxafy.sif scds.R -o $SCDS_OUTDIR -t $COUNTS
 
 
 module load r/3
@@ -53,14 +54,23 @@ SAMPLE="${SAMPLES[$SGE_TASK_ID -1]}"
 BATCH=$(echo $SAMPLE | (cut -d "_" -f 1))
 
 #Redo the GEX Demuxlet
-DEMUXLET_OUTDIR=/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Deconv/Demuxlet_Outs_GEX/${SAMPLE}
+DEMUXLET_OUTDIR=/path/to/${SAMPLE}
 mkdir $DEMUXLET_OUTDIR
 
-BAM=/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Sorted_GEX_Bam/${SAMPLE}_sorted.bam
-REF=/gladstone/corces/lab/users/smenon/humandb/resources_broad_hg38_v0_Homo_sapiens_assembly38.fasta
-VCF=/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Deconv/BatchVCFs/${BATCH}_biallelic_exon.vcf.gz
-BARCODES=/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Cellranger_Outs/${SAMPLE}/outs/filtered_feature_bc_matrix/barcodes.tsv.gz
+BAM=/path/to/${SAMPLE}_sorted.bam
+REF=/path/to/resources_broad_hg38_v0_Homo_sapiens_assembly38.fasta
+VCF=/path/to/${BATCH}_biallelic_exon.vcf.gz
+BARCODES=/path/to/barcodes.tsv.gz
 
-singularity exec --bind /gladstone/corces/lab/users/smenon/ /gladstone/corces/lab/users/smenon/Demuxafy.sif popscle dsc-pileup --sam $BAM --vcf $VCF --group-list $BARCODES --out $DEMUXLET_OUTDIR/pileup
+singularity exec --bind /path/to/wd/ /path/to/Demuxafy.sif popscle dsc-pileup --sam $BAM --vcf $VCF --group-list $BARCODES --out $DEMUXLET_OUTDIR/pileup
 FIELD=GT
-singularity exec --bind /gladstone/corces/lab/users/smenon/ /gladstone/corces/lab/users/smenon/Demuxafy.sif popscle demuxlet --plp $DEMUXLET_OUTDIR/pileup --vcf $VCF --field $FIELD --group-list $BARCODES --geno-error-coeff 1.0 --geno-error-offset 0.05 --r2-info QD --out $DEMUXLET_OUTDIR/demuxlet
+
+singularity exec --bind /path/to/wd/ /path/to/Demuxafy.sif popscle demuxlet \
+--plp $DEMUXLET_OUTDIR/pileup \
+--vcf $VCF \
+--field $FIELD \
+--group-list $BARCODES \
+--geno-error-coeff 1.0 \
+--geno-error-offset 0.05 \
+--r2-info QD \
+--out $DEMUXLET_OUTDIR/demuxlet

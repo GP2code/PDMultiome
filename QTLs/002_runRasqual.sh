@@ -1,6 +1,3 @@
-# Script to run RASQUAL on SGE server
-# Updated Jan 2026
-
 #!/bin/bash
 #$ -S /bin/bash
 #$ -cwd
@@ -20,7 +17,7 @@ module load htslib
 
 # Configuration
 celltype="Microglia"
-cd /gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/QTLs/caQTLs/${celltype}
+cd /path/to/QTLs/caQTLs/${celltype}
 param_file="rasqual.${celltype}.missing.input.txt"
 Y="cell_type.counts.bin"
 K="cell_type.size_factors.bin"
@@ -86,7 +83,7 @@ for (( i=start_line; i<=end_line; i++ )); do
     
     # Run RASQUAL if VCF data exists
     if [[ -s "$vcf_temp" ]]; then
-        /gladstone/corces/lab/users/smenon/Public_Software/rasqual/bin/rasqual \
+        rasqual \
             -y "$Y" \
             -k "$K" \
             -x "$X" \

@@ -8,10 +8,10 @@
 #$ -r y               # if job crashes, it should be restarted
 #$ -cwd
 
-source_directory="/gladstone/corces/lab/users/smenon/Sequencing/MicroC_DeepSequence/"
+source_directory="/path/to/source/directory"
 
 # Destination directory to store concatenated files
-destination_directory="/gladstone/corces/lab/users/smenon/240725_MicroC/Fastqs_CombinedLanes/"
+destination_directory="/path/to/destination/directory"
 
 unique_identifiers=$(find "$source_directory" -type f -name "*_R1_001.fastq.gz" -printf "%f\n" | cut -d'_' -f1-3 | sort -u)
 

@@ -34,6 +34,7 @@ set.seed(SEED)
 all_collapsed_path    <- file.path(IN_DIR, "ALL_celltypes_all_rare_variant_collapsed.tsv")
 effect_collapsed_path <- file.path(IN_DIR, "ALL_celltypes_effect_rare_variant_collapsed.tsv")
 
+# if a file doesn't exist, print its path
 if (!file.exists(all_collapsed_path)) stop("Missing: ", all_collapsed_path)
 if (!file.exists(effect_collapsed_path)) stop("Missing: ", effect_collapsed_path)
 
@@ -401,7 +402,9 @@ p <- ggplot(grid_df, aes(x = cell_type, y = target_gene)) +
     panel.grid = element_blank(),
     axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1)
   )
-pdf("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Figure4/RareEffect_HeatmapProp_PermEnriched.pdf")
+
+# save plot as pdf
+pdf("RareEffect_HeatmapProp_PermEnriched.pdf")
 p
 dev.off()
 

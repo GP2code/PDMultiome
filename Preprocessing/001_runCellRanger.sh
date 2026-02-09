@@ -32,21 +32,17 @@
 #$ -r y               # if job crashes, it should be restarted
 
 
-
-
-
-
 readarray -t SAMPLES < samples.txt
 readarray -t SAMPLES_N < samples_names.txt
 SAMPLE="${SAMPLES[$SGE_TASK_ID -1]}"
 SAMPLE_NAME="${SAMPLES_N[$SGE_TASK_ID -1]}"
 
-input="/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Cellranger_Final/CSV/"
-mdir="/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Cellranger_Final/Outputs_All/"
+input="/path/to/Cellranger_Final/CSV/"
+mdir="/path/to/Outputs_All/"
 cd $mdir
 
 echo "$SAMPLE"
 cellranger-arc count --id=$SAMPLE_NAME \
-                       --reference=/gladstone/corces/lab/users/smenon/opt/refdata-cellranger-arc-GRCh38-2020-A-2.0.0 \
-                       --libraries=/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Cellranger_Final/CSV/${SAMPLE}.csv \
+                       --reference=/path/to/refdata-cellranger-arc-GRCh38-2020-A-2.0.0 \
+                       --libraries=/path/to/${SAMPLE}.csv \
                        --jobmode=local --localcores=16 --localmem=120

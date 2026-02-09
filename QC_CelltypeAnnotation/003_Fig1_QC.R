@@ -1,17 +1,14 @@
-# Plots single cell QC statistics
-# Updated Jan 2026
-
 library(ArchR)
 library(Seurat)
 
-setwd("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/")
+setwd("Scripts/Figure_Plotting/")
 source("plotting_helper_corces.R")
-source("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Colors_Mapping.R")
+source("Figure_Plotting/Colors_Mapping.R")
 
-setwd("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Figure1/QC/")
+setwd("Figure1/QC/")
 
-gex <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/RNA_objects/gex_anno_celltype.rds")
-proj <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Curated_Final/Regions/ATAC_Demuxlet_Doublet_SCDS/Save-ArchR-Project.rds")
+gex <- readRDS("gex_anno_celltype.rds")
+proj <- readRDS("Save-ArchR-Project.rds")
 
 
 # Load required libraries 
@@ -319,10 +316,10 @@ p3 <- ggplot(df_no_out, aes(x = value, y = batch, fill = metric)) +
 ggsave("ATAC_QC_prefilter_TSS_nFrags_noOutliers.pdf", p3, height = 24, width = 10)
 #saveRDS(ATAC_Total_QC, "ATAC_QC_df.rds")
 
-rna_h5s <- list.files("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Curated_Final/Cellbender_Seurat", full.names = T, pattern = ".h5")
+rna_h5s <- list.files("Curated_Final/Cellbender_Seurat", full.names = T, pattern = ".h5")
 RNA_Total_QC <- data.frame()
 for(i in rna_h5s){
-  samp <- gsub("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Curated_Final/Cellbender_Seurat/", "", i)
+  samp <- gsub("Cellbender_Seurat/", "", i)
   samp <- gsub("_output_filtered_seurat.h5", "", samp)
   seu_p <- Read10X_h5(i)
   data <- seu_p$`Gene Expression`

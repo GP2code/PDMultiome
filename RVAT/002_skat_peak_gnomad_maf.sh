@@ -1,6 +1,3 @@
-# Script used to run SKATO analysis for peak based variant grouping 
-# Updated Jan 2026 
-
 #!/bin/bash
 #$ -N skato_peak_analysis
 #$ -cwd
@@ -739,8 +736,8 @@ tryCatch({
     pvar_path = "__PATH_TO_PVAR__",
     fam_path = "__PATH_TO_FAM__",
     weights_path = "__PATH_TO_WEIGHTS__",
-    phenotype_path = "/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/GP2/release8_13092024_clinical_data_master_key_release8_final_terra.csv",
-    pca_path = "/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/GP2/plink2/ancestry_pcs.eigenvec",
+    phenotype_path = "GP2/release8_13092024_clinical_data_master_key_release8_final_terra.csv",
+    pca_path = "GP2/plink2/ancestry_pcs.eigenvec",
     maf_threshold = 0.01,
     weight_percentile = 0.975,
     freq_path = "__PATH_TO_FREQ__"
@@ -829,13 +826,13 @@ cat("Analysis for cell type __CELL__ completed successfully.\n")
 EOF
 
 # Now replace the placeholders with the actual values
-PEAK_BED_PATH="/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/PeakSets/Bed/${CELLT}_peak_set.bed"
-BED_PATH="/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/GP2/plink2/region_filtered_snps/${CELL}_peak_set/merged.bed"
-PVAR_PATH="/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/GP2/plink2/region_filtered_snps/${CELL}_peak_set/merged_pgen.pvar"
-BIM_PATH="/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/GP2/plink2/region_filtered_snps/${CELL}_peak_set/merged.bim"
-FAM_PATH="/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/GP2/plink2/region_filtered_snps/${CELL}_peak_set/merged.fam"
-WEIGHTS_PATH="/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/GP2/plink2/reformatted_snps/${CELL}_scored.tsv"
-FREQ_PATH="/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/GP2/plink2/annovar/gnomad_frequency.tsv"
+PEAK_BED_PATH="PeakSets/Bed/${CELLT}_peak_set.bed"
+BED_PATH="GP2/plink2/region_filtered_snps/${CELL}_peak_set/merged.bed"
+PVAR_PATH="GP2/plink2/region_filtered_snps/${CELL}_peak_set/merged_pgen.pvar"
+BIM_PATH="GP2/plink2/region_filtered_snps/${CELL}_peak_set/merged.bim"
+FAM_PATH="GP2/plink2/region_filtered_snps/${CELL}_peak_set/merged.fam"
+WEIGHTS_PATH="GP2/plink2/reformatted_snps/${CELL}_scored.tsv"
+FREQ_PATH="GP2/plink2/annovar/gnomad_frequency.tsv"
 
 sed -e "s|__CELL__|${CELL}|g" \
     -e "s|__CELLT__|${CELLT}|g" \

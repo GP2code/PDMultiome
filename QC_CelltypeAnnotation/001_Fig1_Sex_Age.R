@@ -1,12 +1,10 @@
-# Plotting QC statistics -- specificially about sex and age of the cohort
-# Updated Jan 2026
 
-setwd("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/")
+setwd("/path/to/Figure_Plotting/")
 source("plotting_helper_corces.R")
-source("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Colors_Mapping.R")
+source("Colors_Mapping.R")
 
 
-metadata <- read.csv("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Metadata/BANNER_PD_CohortMetadata.csv")
+metadata <- read.csv("BANNER_PD_CohortMetadata.csv")
 metadata$Disease <- grepl("Parkinson's", metadata$neurological_dx)
 metadata$Disease <- gsub("TRUE", "PD", metadata$Disease)
 metadata$Disease <- gsub("FALSE", "nd",  metadata$Disease)
@@ -90,6 +88,7 @@ sex_plot <- sex_plot + themeCorcesPubs()
 diagnosis_plot <- diagnosis_plot + themeCorcesPubs()
 combined_plot <- sex_plot / diagnosis_plot
 
+# save figure as pdf
 pdf("Figure1/Disease_Sex.pdf")
 combined_plot
 dev.off()

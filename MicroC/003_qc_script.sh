@@ -39,12 +39,12 @@ module load samtools
 module load bwa
 
 
-#UPDATE THIS
+# Set paths
 REF_GENOME=$GENOMES/hg38/bwa_index/default/hg38.fa
-OUT_DIR=/gladstone/corces/lab/users/smenon/240725_MicroC/QC_Outs
+OUT_DIR=/path/to/QC_Outs
 HG38_GENOME=$GENOMES/hg38/bwa_index/default/hg38.fa
-FASTQ_DIR=/gladstone/corces/lab/users/smenon/240725_MicroC/Fastqs_CombinedLanes/
-MICROC_CODE_DIR=/gladstone/corces/lab/users/smenon/MicroC/
+FASTQ_DIR=/path/to/Fastqs_CombinedLanes/
+MICROC_CODE_DIR=/path/to/MicroC/
 
 #Set the names of the libraries that we are going to do QC and alignment on
 
@@ -64,11 +64,53 @@ FASTQ_R2=${FASTQ_DIR}/${SAMPLE}_R2_001.fastq.gz
 OUTPUT_NAME=$(echo $SAMPLE | cut -f 1,2,3 -d"_")
 	
 cd dedup_bam
-bwa mem -5SP -T0 -t6 $REF_GENOME $FASTQ_R1 $FASTQ_R2| pairtools parse --min-mapq 40 --walks-policy 5unique --max-inter-align-gap 30 --nproc-in 6 --nproc-out 6 --chroms-path $HG38_GENOME | pairtools sort --tmpdir=$TEMP_DIR --nproc 6|pairtools dedup --nproc-in 6 --nproc-out 6 --mark-dups --output-stats ${OUTPUT_NAME}_stats.txt|pairtools split --nproc-in 6 --nproc-out 6 --output-pairs ${OUTPUT_NAME}_mapped.pairs --output-sam -|samtools view -bS -@6 | samtools sort -@6 -o ${OUTPUT_NAME}_mapped.PT.bam;samtools index ${OUTPUT_NAME}_mapped.PT.bam
+
+# pipeline
+bwa mem -5SP -T0 -t6 $REF_GENOME $FASTQ_R1 $FASTQ_R2 | 
+pairtools parse --min-mapq 40 \
+--walks-policy 5unique \
+--max-inter-align-gap 30 \
+--nproc-in 6 \
+--nproc-out 6 \
+--chroms-path $HG38_GENOME | 
+pairtools sort \
+--tmpdir=$TEMP_DIR \
+--nproc 6 | 
+pairtools dedup \
+--nproc-in 6 \
+--nproc-out 6 \
+--mark-dups \
+--output-stats ${OUTPUT_NAME}_stats.txt | 
+pairtools split \
+--nproc-in 6 \
+--nproc-out 6 \
+--output-pairs ${OUTPUT_NAME}_mapped.pairs \
+--output-sam - | 
+samtools view -bS -@6 | 
+samtools sort -@6 -o ${OUTPUT_NAME}_mapped.PT.bam
+samtools index ${OUTPUT_NAME}_mapped.PT.bam
 	
-cd .. 
 cd raw_bam
-bwa mem -5SP -T0 -t6 $REF_GENOME $FASTQ_R1 $FASTQ_R2| pairtools parse --min-mapq 40 --walks-policy 5unique --max-inter-align-gap 30 --nproc-in 6 --nproc-out 6 --chroms-path $HG38_GENOME | pairtools sort --tmpdir=$TEMP_DIR --nproc 6|pairtools split --nproc-in 6 --nproc-out 6 --output-pairs ${OUTPUT_NAME}_raw_mapped.pairs --output-sam -| samtools view -bS -@6 | samtools sort -@6 -o ${OUTPUT_NAME}_raw_mapped.PT.bam;samtools index ${OUTPUT_NAME}_raw_mapped.PT.bam
+
+bwa mem -5SP -T0 -t6 $REF_GENOME $FASTQ_R1 $FASTQ_R2 | 
+pairtools parse \
+--min-mapq 40 \
+--walks-policy 5unique \
+--max-inter-align-gap 30 \
+--nproc-in 6 \
+--nproc-out 6 \
+--chroms-path $HG38_GENOME | 
+pairtools sort \
+--tmpdir=$TEMP_DIR \
+--nproc 6 | 
+pairtools split \
+--nproc-in 6 \
+--nproc-out 6 \
+--output-pairs ${OUTPUT_NAME}_raw_mapped.pairs \
+--output-sam - | 
+samtools view -bS -@6 | 
+samtools sort -@6 -o ${OUTPUT_NAME}_raw_mapped.PT.bam
+samtools index ${OUTPUT_NAME}_raw_mapped.PT.bam
 
 cd ..
 	

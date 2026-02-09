@@ -1,6 +1,3 @@
-# Script for analyzing cell type composition 
-# Updated Jan 2026
-
 library(ggrastr)
 library(BuenColors)
 library(ArchR)
@@ -10,11 +7,11 @@ library(forcats)
 library(dplyr)
 library(data.table)
 
-proj <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Curated_Final/Regions/ATAC_Demuxlet_Doublet_SCDS/Save-ArchR-Project.rds")
-gex <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Curated_Final/GeneExpression_Objects/gex_anno3.rds")
-dt <- read.table("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Metadata/MAPT_haplotype_status.tsv", header = T, sep = '\t')
-gex_atac_metadata <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Metadata/gex_atac_metadata.rds")
-BANNER_PD_CohortMetadata <- fread("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Metadata/BANNER_PD_CohortMetadata.csv")
+proj <- readRDS("Save-ArchR-Project.rds")
+gex <- readRDS("gex_anno3.rds")
+dt <- read.table("MAPT_haplotype_status.tsv", header = T, sep = '\t')
+gex_atac_metadata <- readRDS("gex_atac_metadata.rds")
+BANNER_PD_CohortMetadata <- fread("BANNER_PD_CohortMetadata.csv")
 
 metadata <- BANNER_PD_CohortMetadata %>% arrange(factor(BannerID, levels = BannerID))
 metadata$`Unified LB Stage`[grepl("No", metadata$`Unified LB Stage`)] <- 0
@@ -22,9 +19,9 @@ metadata$`Unified LB Stage`[grepl("Brainstem", metadata$`Unified LB Stage`)] <- 
 metadata$`Unified LB Stage`[grepl("Neocortical", metadata$`Unified LB Stage`)] <- 2
 
 source("plotting_helper_corces.R")
-source("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Colors_Mapping.R")
+source("Colors_Mapping.R")
 
-setwd("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Figure1/CellType_Composition")
+setwd("Figure1/CellType_Composition")
 
 #Bar chart
 cell_counts <- as.data.frame(table(gex_atac_meta$CellType_Annotation))

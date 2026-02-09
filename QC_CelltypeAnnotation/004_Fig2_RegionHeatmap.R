@@ -1,6 +1,3 @@
-# Script to plot region based subclustering results
-# Updated Jan 2026
-
 library(data.table)
 
 # list all directories that start with "task_"
@@ -132,42 +129,42 @@ analyze_across_tasks <- function(all_results, alpha = 0.05, observed_df = NULL) 
 
 
 
-MTG_allpermutations <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/Pseudobulks_DE/region_permutations/MTG_allpermutations.rds")
+MTG_allpermutations <- readRDS("MTG_allpermutations.rds")
 all_results <- MTG_allpermutations
-de_results_with_covariates <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/Pseudobulks_DE/region_pc_de/MTG/de_results_with_covariates.rds")
+de_results_with_covariates <- readRDS("de_results_with_covariates.rds")
 sig <- de_results_with_covariates[de_results_with_covariates$p_val_adj < 0.05,]
 observed_df <- data.frame(table(sig$cell_type))
 colnames(observed_df) <- c("cell_type", "nSigGenes")
 mtg_results <- analyze_across_tasks(all_results = all_results, observed_df = observed_df)
 
 
-SN_allpermutations <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/Pseudobulks_DE/region_permutations/SN_allpermutations.rds")
+SN_allpermutations <- readRDS("SN_allpermutations.rds")
 all_results <- SN_allpermutations
-de_results_with_covariates <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/Pseudobulks_DE/region_pc_de/SN/de_results_with_covariates.rds")
+de_results_with_covariates <- readRDS("de_results_with_covariates.rds")
 sig <- de_results_with_covariates[de_results_with_covariates$p_val_adj < 0.05,]
 observed_df <- data.frame(table(sig$cell_type))
 colnames(observed_df) <- c("cell_type", "nSigGenes")
 SN_results <- analyze_across_tasks(all_results = all_results, observed_df = observed_df)
 
-CBL_allpermutations <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/Pseudobulks_DE/region_permutations/CBL_allpermutations.rds")
+CBL_allpermutations <- readRDS("CBL_allpermutations.rds")
 all_results <- CBL_allpermutations
-de_results_with_covariates <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/Pseudobulks_DE/region_pc_de/CBL/de_results_with_covariates.rds")
+de_results_with_covariates <- readRDS("de_results_with_covariates.rds")
 sig <- de_results_with_covariates[de_results_with_covariates$p_val_adj < 0.05,]
 observed_df <- data.frame(table(sig$cell_type))
 colnames(observed_df) <- c("cell_type", "nSigGenes")
 CBL_results <- analyze_across_tasks(all_results = all_results, observed_df = observed_df)
 
-CING_allpermutations <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/Pseudobulks_DE/region_permutations/CING_allpermutations.rds")
+CING_allpermutations <- readRDS("CING_allpermutations.rds")
 all_results <- CING_allpermutations
-de_results_with_covariates <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/Pseudobulks_DE/region_pc_de/CING/de_results_with_covariates.rds")
+de_results_with_covariates <- readRDS("de_results_with_covariates.rds")
 sig <- de_results_with_covariates[de_results_with_covariates$p_val_adj < 0.05,]
 observed_df <- data.frame(table(sig$cell_type))
 colnames(observed_df) <- c("cell_type", "nSigGenes")
 CING_results <- analyze_across_tasks(all_results = all_results, observed_df = observed_df)
 
-PUT_allpermutations <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/Pseudobulks_DE/region_permutations/PUT_allpermutations.rds")
+PUT_allpermutations <- readRDS("PUT_allpermutations.rds")
 all_results <- PUT_allpermutations
-de_results_with_covariates <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/Pseudobulks_DE/region_pc_de/PUT/de_results_with_covariates.rds")
+de_results_with_covariates <- readRDS("de_results_with_covariates.rds")
 sig <- de_results_with_covariates[de_results_with_covariates$p_val_adj < 0.05,]
 observed_df <- data.frame(table(sig$cell_type))
 colnames(observed_df) <- c("cell_type", "nSigGenes")

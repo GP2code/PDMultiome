@@ -1,6 +1,3 @@
-# rs33 allelilc imbalance script and plotting
-# Updated Jan 2026
-
 library(data.table)
 
 celltypes <- c("Microglia", "Astrocyte", "Oligo", "Granule")
@@ -37,8 +34,8 @@ BED=snp.bed
 celltypes=("Microglia" "Astrocyte" "Oligo" "Granule")
 
 for CELL in "${celltypes[@]}"; do
-for SAMPLE in $(ls /gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Curated_Final/10X_SplitBams/WASP/Outputs/${CELL}/); do
-BAM="/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Curated_Final/10X_SplitBams/WASP/Outputs/${CELL}/${SAMPLE}/merge/${SAMPLE}_${CELL}.keep.merge.sort.bam"
+for SAMPLE in $(ls 10X_SplitBams/WASP/Outputs/${CELL}/); do
+BAM="Outputs/${CELL}/${SAMPLE}/merge/${SAMPLE}_${CELL}.keep.merge.sort.bam"
 OUT="${CELL}_${SAMPLE}_rs72836333.readcount.txt"
 
 bam-readcount -f $REF -l $BED $BAM > $OUT
@@ -105,7 +102,7 @@ bcftools query \
 -r chr17:46192815 \
 -i 'ID="rs72836333"' \
 -f '[%SAMPLE\t%GT\n]' \
-/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/WGS/BANNER.PASS.vcf.gz > genotypes_rs72836333.txt
+BANNER.PASS.vcf.gz > genotypes_rs72836333.txt
 
 hets <- read.table("het_samples.txt")
 

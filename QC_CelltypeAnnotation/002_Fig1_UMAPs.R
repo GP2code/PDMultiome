@@ -1,18 +1,15 @@
-# Script to plot UMAPs
-# Updated Jan 2026
-
 library(ggrastr)
 library(BuenColors)
 library(ArchR)
 library(Seurat)
 
 
-proj <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Curated_Final/Regions/ATAC_Demuxlet_Doublet_SCDS/Save-ArchR-Project.rds")
-gex <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Curated_Final/GeneExpression_Objects/gex_anno3.rds")
-old_gex <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/gex_wCellTypes.rds")
+proj <- readRDS("ATAC_Demuxlet_Doublet_SCDS/Save-ArchR-Project.rds")
+gex <- readRDS("GeneExpression_Objects/gex_anno3.rds")
+old_gex <- readRDS("2304_PDMultiome_Final/gex_wCellTypes.rds")
 
 source("plotting_helper_corces.R")
-source("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Colors_Mapping.R")
+source("Colors_Mapping.R")
 
 
 # Fix some metadata inconsistencies
@@ -24,7 +21,7 @@ dt <- read.table("Final_Objects/Metadata/MAPT_haplotype_status.tsv", header = T,
 gex$DISEASE <- mapLabels(gex$ID, dt$disease, dt$ID)
 proj$DISEASE <- mapLabels(proj$ID, dt$disease, dt$ID)
 gex@reductions$umap.full.all <- old_gex@reductions$umap.full.all
-metadata <- fread("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Metadata/BANNER_PD_CohortMetadata.csv")
+metadata <- fread("Metadata/BANNER_PD_CohortMetadata.csv")
 metadata$ID <- gsub("-", "", metadata$CaseID)
 metadata$ID <- paste0("BANN", metadata$ID)
 proj$Sex <- mapLabels(proj$ID, as.character(metadata$gender), metadata$ID)
@@ -69,7 +66,7 @@ create_umap_plot <- function(umap_data,
 }
 
 #UMAP directory
-setwd("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Figure1/UMAPs")
+setwd("Figure1/UMAPs")
 
 # Prepare ATAC UMAP datasets
 umap_atac <- proj@embeddings$UMAP$df
@@ -176,7 +173,7 @@ create_umap_plot(
 )
 
 # Multiome UMAP
-umap_atac_gex <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Figures/umap_gex_atac.rds")
+umap_atac_gex <- readRDS("Figures/umap_gex_atac.rds")
 gex_metadata <- gex@meta.data
 gex_atac_meta <- gex_metadata[rownames(umap_atac_gex),]
 umap_atac_gex$regions <- mapLabels(rownames(umap_atac_gex), gex_atac_meta$REGION, rownames(gex_atac_meta))
@@ -231,9 +228,9 @@ create_umap_plot(
 
 
 # Save objects so that updated metadata is available
-#saveRDS(gex, "/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Curated_Final/GeneExpression_Objects/gex_anno3.rds")
-#saveRDS(gex_atac_meta, "/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Metadata/gex_atac_metadata.rds")
-#saveArchRProject(proj, outputDirectory = "/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Curated_Final/Regions/ATAC_Demuxlet_Doublet_SCDS/")
+saveRDS(gex, "gex_anno3.rds")
+saveRDS(gex_atac_meta, "gex_atac_metadata.rds")
+saveArchRProject(proj, outputDirectory = "ATAC_Demuxlet_Doublet_SCDS/")
 
 
 

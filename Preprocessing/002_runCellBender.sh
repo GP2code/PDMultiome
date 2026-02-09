@@ -32,7 +32,7 @@ FILE=${SAMPLE}_cellbender_filtered_v5.h5
 if [ ! -f $FILE ]
 then
     cellbender remove-background \
-    --input /gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Cellranger_Final/Outputs_All/${SAMPLE}/outs/raw_feature_bc_matrix.h5 \
+    --input /path/to/${SAMPLE}/outs/raw_feature_bc_matrix.h5 \
     --output ${SAMPLE}_cellbender_v5.h5 \
     --exclude-feature-types Peaks --cuda  --fpr 0.01  --epochs 200 --expected-cells 40000 --total-droplets-included 100000 --learning-rate  0.000025
 else
@@ -41,7 +41,7 @@ fi
 
 
 cellbender remove-background \
-    --input /gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Cellranger_Final/Outputs_All/${SAMPLE}/outs/raw_feature_bc_matrix.h5 \
+    --input /path/to/raw_feature_bc_matrix.h5 \
     --output ${SAMPLE}_cellbender_v6.h5 \
     --exclude-feature-types Peaks --cuda  --fpr 0.01  --epochs 200 --expected-cells 40000 --total-droplets-included 60000 --learning-rate  0.000025
 

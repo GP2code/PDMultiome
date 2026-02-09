@@ -8,9 +8,9 @@ library(tidyr)     # For data reshaping
 library(ggplot2)   # For plotting
 library(ggrepel)   # For non-overlapping text labels
 
-setwd("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting")
+setwd("/path/to/Figure_Plotting/dir/")
 # Define base directory
-base_dir <- "/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Models/"
+base_dir <- "/path/to/Models/"
 
 # Cell types from your data
 cell_types <- c(
@@ -204,7 +204,7 @@ spc_pearsonr <- c()
 cell_types <- combined_data$cell_type
 for(i in cell_types){
   print(i)
-  file <- paste0("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/ChromatinAccessibility/ModelTraining/chrombpnet_specific_eval/", i, "_specific_eval_metrics.json")
+  file <- paste0("/path/to/chrombpnet_specific_eval/", i, "_specific_eval_metrics.json")
   metrics <- fromJSON(file)
   pearsonr_specific <- c(metrics$counts_metrics$peaks$pearsonr)
   spc_pearsonr <- c(spc_pearsonr, pearsonr_specific)

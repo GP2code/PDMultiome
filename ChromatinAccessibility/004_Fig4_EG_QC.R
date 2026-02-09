@@ -1,10 +1,10 @@
-# Script to analyze the peaks to gene mapping results (peak types, etc.) and plots findings
+# This script analyzes the peaks to gene mapping results (peak types, etc.) and plots findings
 # Updated Jan 2026
 
-source("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/plotting_helper_corces.R")
-source("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Colors_Mapping.R")
+source("Figure_Plotting/plotting_helper_corces.R")
+source("Figure_Plotting/Colors_Mapping.R")
 
-setwd("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/PeakSets/Mapped_ABC/")
+setwd("PeakSets/Mapped_ABC/")
 celltypes <- list.files(pattern = "_peak_to_target_mapping")
 
 
@@ -19,7 +19,7 @@ for(i in celltypes){
 }
 
 
-setwd("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Figure4")
+setwd("Figure_Plotting/Figure4")
 df <- as.data.frame(table(all_mapping$CellType, all_mapping$mapping_method))
 p1 <- ggplot(df, aes(x = Var1, y = Freq, fill = Var2)) +
   geom_bar(stat = "identity", position = "stack") +
@@ -41,7 +41,7 @@ p1 <- p1+themeCorcesPubs()
 ggsave("EG_MappingMethodDistribution_Peaks.pdf", p1, width = 5, height = 5)
 
 all_mapping <- all_mapping[all_mapping$mapping_method != "unmapped",]
-gene_bounds <- fread("/gladstone/corces/lab/users/smenon/Public_Software/ABC-Enhancer-Gene-Prediction/reference/hg38/CollapsedGeneBounds.hg38.TSS500bp.bed")
+gene_bounds <- fread("CollapsedGeneBounds.hg38.TSS500bp.bed")
 gene_bounds$TSS <- gene_bounds$start + 250
 all_mapping$Target_TSS_distance <- all_mapping$distance_to_tss
 all_mapping[all_mapping$mapping_method == "ABC"]$Target_TSS_distance <- as.integer(mapLabels(all_mapping[all_mapping$mapping_method == "ABC"]$target_gene, as.character(gene_bounds$TSS),gene_bounds$name))
@@ -90,7 +90,6 @@ all_mapping$TargetNearest <- all_mapping$nearest_gene == all_mapping$target_gene
 mapping_table <- table(all_mapping$TargetNearest, all_mapping$mapping_method)
 mapping_data <- as.data.frame(mapping_table)
 colnames(mapping_data) <- c("TargetNearest", "mapping_method", "Count")
-
 
 p4 <- ggplot(mapping_data, aes(x = mapping_method, y = Count, fill = TargetNearest)) +
   geom_bar(stat = "identity", position = "stack", color = "black", width = 0.7) +

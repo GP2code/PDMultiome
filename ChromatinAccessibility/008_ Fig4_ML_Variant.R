@@ -1,7 +1,7 @@
 ## Script for calculating and analyzing effect variants based on ML predictions 
 # Updated Jan 2026
 
-setwd("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/RareVariants")
+setwd("/path/to/RareVariants")
 samples <- read.table("sampleList.txt")
 
 # Function to find knee/elbow points
@@ -48,7 +48,7 @@ for(cell in samples$V1){
   cellt <- gsub("-", ".", cell)
   
   # Read data files
-  gp2_scores <- fread(paste0("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/GP2/plink2/reformatted_snps/", cellt, "_scored.tsv"))
+  gp2_scores <- fread(paste0("/path/to/reformatted_snps/", cellt, "_scored.tsv"))
   banner_scores <- fread(paste0(cell, "/", cell, "_snp_scores.tsv"))
   
   # Combine data
@@ -108,7 +108,7 @@ p1 <- ggplot(results, aes(x = cell_type)) +
        y = "Threshold Value",
        fill = "Type") + themeCorcesPubs()
 
-ggsave("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Figure4/Model_Thresholds.pdf", p1)
+ggsave("/path/to/Model_Thresholds.pdf", p1)
 
 # Plot for percentages
 p2 <- ggplot(results, aes(x = cell_type)) +
@@ -177,7 +177,7 @@ for(cell in samples$V1) {
   cellt <- gsub("-", ".", cell)
   
   # Read data files
-  gp2_scores <- fread(paste0("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/GP2/plink2/reformatted_snps/", cellt, "_scored.tsv"))
+  gp2_scores <- fread(paste0("GP2/plink2/reformatted_snps/", cellt, "_scored.tsv"))
   banner_scores <- fread(paste0(cell, "/", cell, "_snp_scores.tsv"))
   
   # Combine and deduplicate variant data
@@ -186,7 +186,7 @@ for(cell in samples$V1) {
   all_vars <- unique(all_vars, by="snpID")
   
   # Read peak file
-  peak_file <- paste0("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/PeakSets/Mapped_ABC/", cell, "_peak_to_target_mapping.csv")
+  peak_file <- paste0("PeakSets/Mapped_ABC/", cell, "_peak_to_target_mapping.csv")
   peaks <- tryCatch({
     peaks_dt <- fread(peak_file)
     # Handle column names if needed
@@ -325,6 +325,7 @@ mapping_summary <- all_variant_mappings %>%
   dplyr::summarise(count = n(), .groups = 'drop') %>%
   ungroup()
 
+# plot the mapping summary
 p1 <- ggplot(mapping_summary, aes(x = cell_type, y = count, fill = mapping_method)) +
   geom_bar(stat = "identity", position = "stack") +
   scale_fill_brewer(palette = "Set1") +
@@ -342,10 +343,11 @@ p1 <- ggplot(mapping_summary, aes(x = cell_type, y = count, fill = mapping_metho
     panel.grid.major.x = element_blank())
 
 p1 <- p1+themeCorcesPubs()
-ggsave("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Figure4/EG_MappingMethodDistribution_AllVariants.pdf", p1, width = 5, height = 5)
+# save plot to file
+ggsave("Figure_Plotting/Figure4/EG_MappingMethodDistribution_AllVariants.pdf", p1, width = 5, height = 5)
 
 
-freq <- fread("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/GP2/plink2/annovar/allVariants.hg38_multianno.txt")
+freq <- fread("path/to/annovar/allVariants.hg38_multianno.txt")
 all_variant_mappings$pos <- all_variant_mappings$pos + 1
 
 freq[, CHR := gsub("chr", "", Chr)]
@@ -419,7 +421,7 @@ p_rare <- p_rare + themeCorcesPubs()
 
 # Save the plot
 ggsave(
-  "/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Figure4/EG_MappingMethodDistribution_RareVariants.pdf", 
+  "/path/to/EG_MappingMethodDistribution_RareVariants.pdf", 
   p_rare, 
   width = 5, 
   height = 5
@@ -452,7 +454,7 @@ p_rare <- ggplot(rare_mapping_summary_effect, aes(x = cell_type, y = count, fill
   )
 p_rare <- p_rare + themeCorcesPubs()
 ggsave(
-  "/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Figure4/EG_MappingMethodDistribution_RareVariantsEffectOnly.pdf", 
+  "/path/to/EG_MappingMethodDistribution_RareVariantsEffectOnly.pdf", 
   p_rare, 
   width = 5, 
   height = 5
@@ -502,7 +504,7 @@ p_effects <- ggplot(rare_effects_summary, aes(x = cell_type, y = count, fill = s
 
 p_effects <- p_effects + themeCorcesPubs()
 ggsave(
-  "/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Figure4/HitVariants_StackedBarplot.pdf", 
+  "/path/to/HitVariants_StackedBarplot.pdf", 
   p_effects, 
   width = 5, 
   height = 5
@@ -545,7 +547,7 @@ p_compare <- p_compare + themeCorcesPubs()
 
 # Save the comparison plot
 ggsave(
-  "/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Figure4/EG_MappingMethodDistribution_Comparison.pdf", 
+  "/path/to/EG_MappingMethodDistribution_Comparison.pdf", 
   p_compare, 
   width = 10, 
   height = 5
@@ -553,7 +555,7 @@ ggsave(
 
 write.table(results, file = "ML_Thresholds.tsv", quote = F, col.names = T, row.names = F)
 
-setwd("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/RareVariants")
+setwd("path/to/RareVariants")
 # Make sure it's a data.table
 setDT(rare_variant_mappings)
 
@@ -717,7 +719,7 @@ p_genes <- p_genes + themeCorcesPubs()
 
 # Save the plot
 ggsave(
-  "/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Figure4/Top_Genes_Effect_Proportion.pdf", 
+  "/path/to/Top_Genes_Effect_Proportion.pdf", 
   p_genes
 )
 
@@ -756,7 +758,7 @@ p_scatter <- p_scatter + themeCorcesPubs()
 
 # Save the scatter plot
 ggsave(
-  "/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Figure4/Gene_Effect_Proportion_Scatter.pdf", 
+  "/path/to/Gene_Effect_Proportion_Scatter.pdf", 
   p_scatter, 
   width = 8, 
   height = 6
@@ -867,7 +869,7 @@ if("cell_type" %in% colnames(rare_variant_mappings)) {
       
       # Save the heatmap
       ggsave(
-        "/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Figure4/Gene_Effect_Proportion_Heatmap.pdf", 
+        "/path/to/Gene_Effect_Proportion_Heatmap.pdf", 
         p_heatmap, 
         width = 12, 
         height = 8
@@ -882,7 +884,7 @@ library(dplyr)
 library(RColorBrewer)
 
 # Set working directory
-setwd("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/RareVariants")
+setwd("/path/to/RareVariants")
 
 # Read the rare variant mappings file
 rare_variant_mappings <- fread("rare_variant_mappings.csv")
@@ -1087,7 +1089,7 @@ create_effect_plots <- function(celltype_data, ordered_genes, effect_type, cell_
   filename <- gsub(" ", "_", tolower(effect_type))
   level_name <- gsub(" ", "", cell_type_level)
   ggsave(
-    paste0("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Figure4/Top25_Genes_", 
+    paste0("/path/to/Top25_Genes_", 
            filename, "_by_", level_name, "CellType.pdf"), 
     p, 
     width = 12, 
@@ -1135,7 +1137,7 @@ create_combined_plot <- function(celltype_data, ordered_genes, cell_colors,
   # Save the combined plot
   level_name <- gsub(" ", "", cell_type_level)
   ggsave(
-    paste0("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Figure4/Top25_Genes_AllEffects_by_", 
+    paste0("/path/to/Top25_Genes_AllEffects_by_", 
            level_name, "CellType.pdf"), 
     p_combined, 
     width = 12, 
@@ -1192,7 +1194,7 @@ create_signed_plot <- function(celltype_data, ordered_genes, cell_colors,
   # Save the signed plot
   level_name <- gsub(" ", "", cell_type_level)
   ggsave(
-    paste0("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/Scripts/Figure_Plotting/Figure4/Top25_Genes_SignedEffects_by_", 
+    paste0("/path/to/Top25_Genes_SignedEffects_by_", 
            level_name, "CellType.pdf"), 
     p_signed, 
     width = 12, 

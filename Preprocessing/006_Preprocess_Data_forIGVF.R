@@ -31,7 +31,7 @@ for (i in seq_along(batches)) {
     batch_id <- paste0("batch_", i)
   }
   
-  cat("\n🔄 Processing batch:", batch_id, "\n")
+  cat("\n Processing batch:", batch_id, "\n")
   
   mtx_list <- list()
   barcode_list <- list()
@@ -43,12 +43,12 @@ for (i in seq_along(batches)) {
   # -------------------------------
   for (sample in samples) {
     sample_path <- file.path(sample, "outs", "raw_feature_bc_matrix")
-    cat("  📦 Reading sample:", sample, "\n")
+    cat(" Reading sample:", sample, "\n")
     
     tryCatch({
       mat <- readMM(file.path(sample_path, "matrix.mtx.gz"))
       if (ncol(mat) == 0 || nrow(mat) == 0) {
-        cat("  ⚠️ Empty matrix, skipping:", sample, "\n")
+        cat(" Empty matrix, skipping:", sample, "\n")
         next
       }
       mat <- as(mat, "dgCMatrix")
@@ -65,12 +65,12 @@ for (i in seq_along(batches)) {
       feature_list[[sample]] <- features
       gene_id_list[[sample]] <- gene_ids
     }, error = function(e) {
-      cat("  ❌ Error reading sample", sample, ":", e$message, "\n")
+      cat(" Error reading sample", sample, ":", e$message, "\n")
     })
   }
   
   if (length(mtx_list) == 0) {
-    cat("  ❌ No usable matrices in batch", batch_id, "\n")
+    cat(" No usable matrices in batch", batch_id, "\n")
     next
   }
   
@@ -79,11 +79,11 @@ for (i in seq_along(batches)) {
   # -------------------------------
   common_genes <- Reduce(intersect, gene_id_list)
   if (length(common_genes) == 0) {
-    cat("  ❌ No shared genes across samples in batch", batch_id, "\n")
+    cat(" No shared genes across samples in batch", batch_id, "\n")
     next
   }
   
-  cat("  ✅ Found", length(common_genes), "common genes\n")
+  cat(" Found", length(common_genes), "common genes\n")
   
   aligned_list <- list()
   for (s in names(mtx_list)) {
@@ -91,7 +91,7 @@ for (i in seq_along(batches)) {
     row_map <- match(common_genes, rownames(mat))
     
     if (anyNA(row_map)) {
-      cat("  ❌ Skipping sample due to missing genes:", s, "\n")
+      cat(" Skipping sample due to missing genes:", s, "\n")
       next
     }
     
@@ -101,11 +101,11 @@ for (i in seq_along(batches)) {
   }
   
   if (length(aligned_list) == 0) {
-    cat("  ❌ All samples failed gene alignment for batch", batch_id, "\n")
+    cat(" All samples failed gene alignment for batch", batch_id, "\n")
     next
   }
   
-  cat("🔗 Merging matrices for batch", batch_id, "\n")
+  cat("Merging matrices for batch", batch_id, "\n")
   merged_mtx <- do.call(cbind, aligned_list)
   merged_barcodes <- unlist(barcode_list[names(aligned_list)])
   
@@ -123,7 +123,7 @@ for (i in seq_along(batches)) {
   fwrite(unique_features, file.path(outdir, "features.tsv.gz"), sep = "\t", col.names = FALSE)
   fwrite(data.table(merged_barcodes), file.path(outdir, "barcodes.tsv.gz"), col.names = FALSE)
   
-  cat("✅ Done with batch:", batch_id, "\n")
+  cat("Done with batch:", batch_id, "\n")
 }
 
 ## Renaming RNA merged files
@@ -152,16 +152,16 @@ for (i in seq_along(lines)) {
   new_dir <- file.path(merged_dir, batch_id_match)
   
   if (!dir.exists(old_dir)) {
-    message(sprintf("❌ Skipping: %s does not exist", old_dir))
+    message(sprintf("Skipping: %s does not exist", old_dir))
     next
   }
   
   if (dir.exists(new_dir)) {
-    message(sprintf("⚠️  Skipping: target %s already exists", new_dir))
+    message(sprintf("Skipping: target %s already exists", new_dir))
     next
   }
   
-  message(sprintf("🔁 Renaming: %s → %s", old_dir, new_dir))
+  message(sprintf("Renaming: %s → %s", old_dir, new_dir))
   file.rename(old_dir, new_dir)
 }
 
@@ -201,12 +201,12 @@ for (i in seq_along(lines)) {
   if (file.exists(old_file)) {
     if (!file.exists(new_file)) {
       file.rename(old_file, new_file)
-      message(sprintf("✅ Renamed: %s → %s", basename(old_file), basename(new_file)))
+      message(sprintf("Renamed: %s → %s", basename(old_file), basename(new_file)))
     } else {
-      message(sprintf("⚠️ Skipped: %s already exists", basename(new_file)))
+      message(sprintf("Skipped: %s already exists", basename(new_file)))
     }
   } else {
-    message(sprintf("❌ Missing: %s", basename(old_file)))
+    message(sprintf("Missing: %s", basename(old_file)))
   }
   
   # Also rename .tbi index if it exists
@@ -216,16 +216,16 @@ for (i in seq_along(lines)) {
   if (file.exists(old_tbi)) {
     if (!file.exists(new_tbi)) {
       file.rename(old_tbi, new_tbi)
-      message(sprintf("  📎 Renamed index: %s → %s", basename(old_tbi), basename(new_tbi)))
+      message(sprintf(" Renamed index: %s → %s", basename(old_tbi), basename(new_tbi)))
     } else {
-      message(sprintf("  ⚠️ Skipped index: %s already exists", basename(new_tbi)))
+      message(sprintf(" Skipped index: %s already exists", basename(new_tbi)))
     }
   }
 }
 
 
 ## Saving count matrices by donor sample
-gex_anno_celltype <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/RNA_objects/gex_anno_celltype.rds")
+gex_anno_celltype <- readRDS("gex_anno_celltype.rds")
 mat <- gex_anno_celltype@assays$RNA$counts
 outdir <- "merged_bySample_RNA"
 dir.create(outdir, showWarnings = FALSE)
@@ -237,7 +237,7 @@ for(i in unique(gex_anno_celltype$ID)){
 
 
 ## Saving count matrices by donor sample x region
-gex_anno_celltype <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Final_Objects/GeneExpression/RNA_objects/gex_anno_celltype.rds")
+gex_anno_celltype <- readRDS("gex_anno_celltype.rds")
 mat <- gex_anno_celltype@assays$RNA$counts
 outdir <- "RNA_Matrix_Donor_Region"
 dir.create(outdir, showWarnings = FALSE)
@@ -267,7 +267,7 @@ for (donor in unique_donors) {
   sub <- dt[ID == donor, .(ID, sample_barcode, batch)]
   out_file <- file.path(output_dir, paste0(donor, ".tsv"))
   fwrite(sub, out_file, sep = "\t", col.names = FALSE)
-  message("✅ Wrote ", out_file)
+  message("Wrote ", out_file)
 }
 
 dt_gex <- gex_anno_celltype@meta.data
@@ -300,7 +300,7 @@ for (donor in unique_donors) {
   sub <- dt_all[dt_all$ID == donor,]
   out_file <- file.path(output_dir, paste0(donor, "_metadata.tsv"))
   fwrite(sub, out_file, sep = "\t", col.names = TRUE)
-  message("✅ Wrote ", out_file)
+  message("Wrote ", out_file)
 }
 
 
@@ -318,7 +318,7 @@ for(i in unique(donor_metadata$ID)){
     write.table(dt, file = paste0("Cell_Metadata_Donor_Region/", i, "_", j, "_metadata.tsv"), row.names = F, col.names = T, quote = F, sep = '\t')
   }
 }
-proj1 <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Curated_Final/Regions/ATAC_Demuxlet_Doublet_SCDS/Save-ArchR-Project.rds")
+proj1 <- readRDS("Save-ArchR-Project.rds")
 
 for(i in unique(proj1$ID)){
   for(j in unique(proj1$REGION)){
@@ -328,7 +328,7 @@ for(i in unique(proj1$ID)){
 }
 
 ## Saving peak matrices
-proj <- readRDS("/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Curated_Final/Regions/ATAC_Demuxlet_Doublet_SCDS/Save-ArchR-Project.rds")
+proj <- readRDS("Save-ArchR-Project.rds")
 donors <- unique(proj$ID)
 
 for(i in donors){
@@ -350,7 +350,10 @@ for(i in unique(proj1$ID)){
     filen <- paste0(i, "_", j)
     cellr <- proj$cellNames[proj$ID == i & proj$REGION == j]
     pm1 <- pm[,cellr]
-    #saveRDS(pm1, file = paste0("PeakMatrix_Donor_Region/", filen, "_PeakMatrix.rds"))
+
+    # save RDS 
+    saveRDS(pm1, file = paste0("PeakMatrix_Donor_Region/", filen, "_PeakMatrix.rds"))
+
     mat <- assay(pm1)
     peak_ids <- paste0("peak", seq_len(nrow(mat)))
     rownames(mat) <- peak_ids

@@ -17,10 +17,10 @@ readarray -t BARCODE_FILES < Cellbender_barcodes_file.txt
 readarray -t SAMPLES < all_samples.txt
 SAMPLE="${SAMPLES[$SGE_TASK_ID -1]}"
 BARCODE="${BARCODE_FILES[$SGE_TASK_ID -1]}"
-SCDS_OUTDIR=/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Curated_Final/QC/scds_filtered/${SAMPLE}
+SCDS_OUTDIR=/path/to/${SAMPLE}
 mkdir $SCDS_OUTDIR
-COUNTS=/gladstone/corces/lab/users/smenon/2304_PDMultiome_Final/Cellranger_Final/Outputs_All/${SAMPLE}/outs/raw_feature_bc_matrix.h5
-singularity exec --bind /gladstone/corces/lab/users/smenon/ /gladstone/corces/lab/users/smenon/Demuxafy.sif scds.R -o $SCDS_OUTDIR -t $COUNTS -b $BARCODE
+COUNTS=/path/to/raw_feature_bc_matrix.h5
+singularity exec --bind /path/to/wd/ /path/to/Demuxafy.sif scds.R -o $SCDS_OUTDIR -t $COUNTS -b $BARCODE
 
 
 
