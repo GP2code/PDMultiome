@@ -1,6 +1,6 @@
 # Massive-scale single-nucleus multi-omics identifies novel rare noncoding drivers of Parkinson’s disease
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![DOI](https://zenodo.org/badge/DOI/nnnnn/zenodo.nnnnn.svg)](https://doi.org/nnnnn/zenodo.nnnnn)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18562016.svg)](https://doi.org/10.5281/zenodo.18562016)
 
 **Last updated:** Feb 2026
 
